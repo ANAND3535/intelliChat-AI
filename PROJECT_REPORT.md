@@ -1,23 +1,31 @@
 <div align="center">
 
-# ANGADI INSTITUTE OF TECHNOLOGY AND MANAGEMENT, BELAGAVI
-
-### Department of Computer Science & Engineering
+# VISVESVARAYA TECHNOLOGICAL UNIVERSITY
+### JNANA SANGAMA, BELAGAVI – 590014
 
 ---
 
-## ASSIGNMENT – 1 REPORT
+### Assignment Report on
+## **“IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API”**
 
-### **IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API**
+*Submitted in fulfillment of the requirements for the subject*  
+**ARTIFICIAL INTELLIGENCE (BCS515B)**  
+**COMPUTER SCIENCE AND ENGINEERING**
 
-| Field                | Details                             |
-| :------------------- | :---------------------------------- |
-| **Course / Subject** | Artificial Intelligence (`BCS515B`) |
-| **Semester**         | 5th Semester B.E.                   |
-| **Assignment**       | Assignment 1 (Maximum Marks: 25)    |
-| **Submitted By**     | `[Your Name]` (`[Your USN]`)        |
-| **Submitted To**     | **Prof. Pooja K**                   |
-| **Assignment Date**  | 23 November 2026                    |
+**Submitted by:**  
+**Amar Kale (2AG24CS017)**
+
+**Under the guidance of**  
+**Prof. Pooja Kulinavar**  
+*Asst. Professor*  
+*Department of Computer Science and Engineering*
+
+---
+
+**ANGADI INSTITUTE OF TECHNOLOGY & MANAGEMENT**  
+**DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING**  
+**BELAGAVI – 590009**  
+**2026-2027**
 
 </div>
 

@@ -6,39 +6,40 @@
   <title>IntelliChat AI – BCS515B Assignment 1 Report</title>
   <style>
     :root {
-      --primary: #1e293b;
-      --accent: #4338ca;
-      --muted: #475569;
+      --primary: #111827;
+      --muted: #374151;
       --border: #cbd5e1;
       --bg-soft: #f8fafc;
+      --header-line: #4a1515;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: 'Times New Roman', Georgia, serif;
       color: var(--primary);
-      line-height: 1.6;
+      line-height: 1.65;
       margin: 0;
       padding: 24px;
       background: #e2e8f0;
     }
     .page {
-      max-width: 900px;
+      max-width: 880px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 48px 56px;
-      border-radius: 10px;
+      padding: 36px 48px;
+      border-radius: 8px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
     }
     .toolbar {
-      max-width: 900px;
+      max-width: 880px;
       margin: 0 auto 16px auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
     }
     .btn-print {
-      background: var(--accent);
+      background: #364e68;
       color: #fff;
       border: none;
       padding: 10px 18px;
@@ -47,205 +48,375 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-print:hover { background: #3730a3; }
-    .cover {
-      text-align: center;
-      border: 2px solid var(--primary);
-      padding: 36px 28px;
-      border-radius: 8px;
-      margin-bottom: 36px;
-      background: var(--bg-soft);
+    .btn-print:hover { background: #26384b; }
+    .chapter-header {
+      margin-bottom: 20px;
     }
-    .cover h1 { margin: 0 0 6px 0; font-size: 20px; letter-spacing: 0.4px; color: var(--primary); }
-    .cover h2 { margin: 0 0 18px 0; font-size: 15px; color: var(--muted); font-weight: 600; }
-    .cover .title { font-size: 22px; font-weight: 700; color: var(--accent); margin: 18px 0; }
+    .running-title {
+      font-size: 12px;
+      color: #1f2937;
+      padding-bottom: 4px;
+      border-bottom: 4px double var(--header-line);
+      margin-bottom: 18px;
+    }
+    .chapter-num {
+      font-size: 17px;
+      font-weight: 700;
+      color: #000000;
+      margin: 0 0 6px 0;
+    }
+    .chapter-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: #000000;
+      margin: 0 0 22px 0;
+    }
+    h3.sub {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111827;
+      margin: 18px 0 8px 0;
+    }
+    p {
+      font-size: 14.5px;
+      text-align: justify;
+      margin: 0 0 12px 0;
+    }
+    ul, ol {
+      padding-left: 24px;
+      margin: 6px 0 14px 0;
+      font-size: 14.5px;
+    }
+    li { margin-bottom: 6px; }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 14px 0 22px 0;
-      font-size: 14px;
+      margin: 12px 0 18px 0;
+      font-size: 13.5px;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      padding: 8px 11px;
       text-align: left;
       vertical-align: top;
     }
-    th { background: #eef2ff; color: #1e1b4b; font-weight: 600; }
-    h2.sec {
-      font-size: 18px;
-      color: var(--accent);
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 6px;
-      margin-top: 28px;
-    }
-    h3 { font-size: 15px; color: var(--primary); margin-top: 18px; }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 5px; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
     code {
       background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 1px 5px;
+      border-radius: 3px;
       font-family: Consolas, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .arch-box {
       background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 14px 16px;
       font-family: Consolas, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       white-space: pre-wrap;
       line-height: 1.5;
+      margin: 10px 0 16px 0;
     }
-    .screenshot-slot {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 22px;
+    .fig-wrap {
+      margin: 14px 0 18px 0;
       text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin: 12px 0;
-      background: var(--bg-soft);
+      page-break-inside: avoid;
     }
+    .fig-wrap img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+    }
+    .fig-cap {
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .page-break { page-break-before: always; }
     @media print {
       body { background: #fff; padding: 0; }
       .toolbar { display: none; }
-      .page { box-shadow: none; padding: 18px 24px; max-width: 100%; }
-      .page-break { page-break-before: always; }
+      .page { box-shadow: none; padding: 14px 28px; max-width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span style="font-size: 13px; color: #334155;">Open this file in Chrome/Edge and click <strong>Download / Save as PDF</strong> for submission.</span>
+    <span style="font-size: 13px; color: #334155;">Open in Chrome/Edge and click <strong>Download / Save as PDF</strong> if needed.</span>
     <button class="btn-print" onclick="window.print()">Download / Save as PDF</button>
   </div>
 
   <div class="page">
-    <div class="cover">
-      <h1>ANGADI INSTITUTE OF TECHNOLOGY AND MANAGEMENT, BELAGAVI</h1>
-      <h2>Department of Computer Science &amp; Engineering</h2>
-      <div style="font-size: 14px; font-weight: 600; color: #334155;">ASSIGNMENT – 1 PROJECT REPORT</div>
-      <div class="title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
-      <table style="margin-top: 20px; background: #fff;">
-        <tr><th style="width: 32%;">Course / Subject</th><td>Artificial Intelligence (<code>BCS515B</code>)</td></tr>
-        <tr><th>Semester</th><td>5th Semester B.E.</td></tr>
-        <tr><th>Assignment</th><td>Assignment 1 (Maximum Marks: 25)</td></tr>
-        <tr><th>Submitted By</th><td>[Your Name] &nbsp;|&nbsp; USN: [Your USN]</td></tr>
-        <tr><th>Submitted To</th><td><strong>Prof. Pooja K</strong></td></tr>
-        <tr><th>Assignment Date</th><td>23 November 2026</td></tr>
-      </table>
+    <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+    <div style="border: 5px double #111827; background: #ffffff; padding: 24px 34px; height: 890px; page-break-inside: avoid; display: flex; flex-direction: column; justify-content: space-between; text-align: center; font-family: Calibri, 'Segoe UI', Arial, sans-serif;">
+      <div>
+        <div style="font-size: 18px; font-weight: 700; color: #364e68; letter-spacing: 0.3px;">
+          VISVESVARAYA TECHNOLOGICAL UNIVERSITY
+        </div>
+        <div style="font-size: 14px; font-weight: 600; color: #7f7f7f; margin-top: 2px; margin-bottom: 10px;">
+          JNANA SANGAMA, BELAGAVI – 590014
+        </div>
+        <img src="assets/vtu_logo.png" alt="VTU Logo" style="width: 100px; height: auto; margin: 2px auto 14px auto; display: block;" />
+
+        <div style="font-size: 15px; font-style: italic; color: #364e68; margin-bottom: 10px;">
+          Assignment Report on
+        </div>
+        <div style="font-size: 18px; font-weight: 700; color: #c00000; margin: 0 auto 14px auto; max-width: 620px; line-height: 1.3;">
+          &ldquo;IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API&rdquo;
+        </div>
+
+        <div style="font-size: 14px; font-style: italic; color: #364e68; margin-bottom: 12px;">
+          Submitted in fulfillment of the requirements for the subject
+        </div>
+        <div style="font-size: 15px; font-weight: 700; color: #364e68; margin-bottom: 8px;">
+          ARTIFICIAL INTELLIGENCE(BCS515B)
+        </div>
+        <div style="font-size: 15px; font-weight: 700; color: #364e68; margin-bottom: 14px;">
+          COMPUTER SCIENCE AND ENGINEERING
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 14px; color: #364e68; margin-bottom: 8px;">
+          Submitted by:
+        </div>
+        <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 2px;">
+          Mr. &nbsp;&nbsp;&nbsp; Amar Kale
+        </div>
+        <div style="font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 18px;">
+          (2AG24CS017)
+        </div>
+
+        <div style="font-size: 14px; font-weight: 700; color: #111827; line-height: 1.4; margin-bottom: 12px;">
+          Under the guidance of<br />
+          Prof. Pooja Kulinavar<br />
+          Asst.Professor<br />
+          Department of Computer Science and Engineering
+        </div>
+
+        <img src="assets/aitm_logo.png" alt="AITM Logo" style="width: 86px; height: auto; margin: 4px auto 10px auto; display: block;" />
+      </div>
+
+      <div>
+        <div style="font-size: 16px; font-weight: 700; color: #364e68; line-height: 1.55;">
+          ANGADI INSTITUTE OF TECHNOLOGY &amp; MANAGEMENT<br />
+          DEPARTMENT OF COMPUTER SCIENCE AND<br />
+          ENGINEERING <span style="color: #1f2937;">BELAGAVI-590009</span><br />
+          <span style="display: inline-block; margin-top: 6px; font-size: 16px;">2026-2027</span>
+        </div>
+      </div>
     </div>
 
-    <h2 class="sec">1. Introduction</h2>
+    <!-- ==================== CHAPTER 1 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 1</div>
+      <div class="chapter-title">Introduction</div>
+    </div>
+
+    <h3 class="sub">1.1 Overview</h3>
     <p>
-      Artificial Intelligence (AI) and Natural Language Processing (NLP) have transformed human-computer interaction by enabling software systems to understand natural language, reason over context, and generate human-like explanations. <strong>IntelliChat AI</strong> is a full-stack intelligent, multilingual educational chatbot built using <strong>React 18, Vite 6, Tailwind CSS v4</strong> on the frontend and <strong>Python FastAPI, SQLite, and the official OpenAI Python SDK</strong> on the backend.
-    </p>
-    <p>
-      Unlike static rule-based chatbots that return hardcoded replies, IntelliChat AI sends multi-turn conversation history to live LLM inference endpoints, stores conversations persistently in SQLite, and provides specialized academic tools for engineering students.
+      Artificial Intelligence (AI) and Natural Language Processing (NLP) have transformed human-computer interaction by enabling software systems to understand natural language, reason over conversational context, and generate accurate, structured explanations. <strong>IntelliChat AI</strong> is a full-stack intelligent, multilingual educational chatbot developed for the 5th Semester Artificial Intelligence (<code>BCS515B</code>) assignment using <strong>React 18, Vite 6, Tailwind CSS v4</strong> on the frontend and <strong>Python FastAPI, SQLite, and the official OpenAI Python SDK</strong> on the backend.
     </p>
 
-    <h2 class="sec">2. Problem Statement</h2>
+    <h3 class="sub">1.2 Motivation &amp; Scope</h3>
+    <p>
+      Unlike traditional rule-based chatbots that rely on static keyword matching or hardcoded replies, IntelliChat AI communicates with real Large Language Model (LLM) inference endpoints, preserves multi-turn conversation history in an SQLite database, and renders formatted Markdown alongside syntax-highlighted code blocks. It is tailored for engineering students with an <strong>Education Assistant</strong> mode (Beginner, Intermediate, Advanced), <strong>5 AI Learning Tools</strong>, <strong>Multilingual Support</strong> (English, Kannada, Hindi, Tamil, Telugu), and <strong>Two-Way Voice Interaction</strong>.
+    </p>
+
+    <!-- ==================== CHAPTER 2 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 2</div>
+      <div class="chapter-title">Problem Statement</div>
+    </div>
+
+    <h3 class="sub">2.1 Limitations of Existing Student Chatbots</h3>
+    <p>Conventional academic and mini-project chatbots frequently suffer from four major limitations:</p>
     <ul>
-      <li><strong>Lack of Context Awareness:</strong> Basic chatbots fail to remember previous messages when users ask follow-up questions.</li>
-      <li><strong>API Key Security Risks:</strong> Calling AI APIs directly from frontend JavaScript exposes secret keys in the browser.</li>
-      <li><strong>Limited Academic &amp; Regional Support:</strong> Students need structured explanations (code walkthroughs, complexity analysis, MCQs, exam notes) as well as regional languages like <strong>Kannada</strong> and <strong>Hindi</strong> and voice accessibility.</li>
-      <li><strong>No Persistence or Export:</strong> Without database storage and transcript downloads, study sessions are lost on page refresh.</li>
+      <li><strong>Stateless / Hardcoded Responses:</strong> Rule-based chatbots cannot handle open-ended technical queries or remember previous messages when users ask follow-up questions.</li>
+      <li><strong>Insecure API Key Exposure:</strong> Calling LLM APIs directly from frontend JavaScript exposes secret API keys in browser developer tools and source repositories.</li>
+      <li><strong>Lack of Academic &amp; Regional Accessibility:</strong> Engineering students need structured code walkthroughs, complexity analysis, MCQs, and exam notes, as well as regional language support (such as <strong>Kannada</strong> and <strong>Hindi</strong>) and voice accessibility.</li>
+      <li><strong>No Persistence or Portability:</strong> Without database storage and transcript export, valuable study sessions are lost on page refresh.</li>
     </ul>
 
-    <h2 class="sec">3. Objectives</h2>
+    <h3 class="sub">2.2 Problem Definition</h3>
+    <p>
+      Design and develop a secure, responsive, and intelligent full-stack chatbot application that integrates the official OpenAI Python SDK on a Python backend, persists multi-turn conversation history in SQLite, supports multilingual and educational workflows, and provides real-time connection and token telemetry.
+    </p>
+
+    <!-- ==================== CHAPTER 3 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 3</div>
+      <div class="chapter-title">Objectives</div>
+    </div>
+
+    <h3 class="sub">3.1 Primary Objectives</h3>
     <ol>
-      <li>Integrate the official OpenAI Python SDK securely via backend <code>.env</code> configuration (<code>python-dotenv</code>).</li>
-      <li>Maintain multi-turn conversational context using SQLite and a 20-message sliding context window.</li>
-      <li>Provide an <strong>Education Assistant</strong> mode with Beginner, Intermediate, and Advanced levels.</li>
-      <li>Support full <strong>Multilingual Responses</strong> in English, Kannada, Hindi, Tamil, and Telugu.</li>
-      <li>Implement <strong>5 AI Learning Tools</strong>: Explain Code, Interactive Quiz Generator (with score calculation), Summarize Text, Translate Text, and Study Notes.</li>
-      <li>Provide two-way voice interaction, confirmation-guarded Clear Conversation, and <code>.md</code> / <code>.txt</code> transcript export.</li>
+      <li><strong>Official OpenAI SDK Integration:</strong> Integrate the official <code>openai</code> Python SDK securely on the backend, loading <code>OPENAI_API_KEY</code>, <code>OPENAI_MODEL</code>, and optional <code>OPENAI_BASE_URL</code> from <code>.env</code> via <code>python-dotenv</code>.</li>
+      <li><strong>Context-Aware Multi-Turn Chat:</strong> Maintain a 20-message sliding context window in SQLite so follow-up questions preserve conversational state.</li>
+      <li><strong>Education Assistant Mode:</strong> Provide Beginner, Intermediate, and Advanced academic tutoring for Python, Java, DSA, AI/ML, DBMS, Computer Networks, Operating Systems, and 5/8/10-mark exam preparation.</li>
+      <li><strong>Multilingual Support:</strong> Generate complete AI responses in English, Kannada (<code>ಕನ್ನಡ</code>), Hindi (<code>हिन्दी</code>), Tamil (<code>தமிழ்</code>), and Telugu (<code>తెలుగు</code>), plus inline translation of any AI reply.</li>
+      <li><strong>AI Learning Tools:</strong> Implement 5 dedicated tools—Explain Code, Interactive Quiz Generator (with automatic score calculation), Summarize Text, Translate Text, and Study Notes.</li>
+      <li><strong>Voice &amp; Transcript Management:</strong> Support browser Speech-to-Text, Read Aloud (Text-to-Speech), chat history search, confirmation-guarded Clear Conversation, and <code>.md</code> / <code>.txt</code> transcript export.</li>
     </ol>
 
-    <h2 class="sec">4. System Architecture</h2>
-    <div class="arch-box">User (Browser: Text / Voice)
+    <!-- ==================== CHAPTER 4 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 4</div>
+      <div class="chapter-title">System Architecture</div>
+    </div>
+
+    <h3 class="sub">4.1 Four-Tier Client-Server Architecture</h3>
+    <p>
+      IntelliChat AI separates presentation, REST API orchestration, LLM inference, and persistent relational storage into four clean layers:
+    </p>
+    <div class="arch-box">User (Browser: Text / Microphone / Read Aloud)
         │
         ▼
-React 18 + Vite + Tailwind Frontend  (http://127.0.0.1:5173)
+React 18 + Vite 6 + Tailwind CSS v4 Frontend  (http://127.0.0.1:5173)
         │  HTTP JSON (/api/chat, /api/tools/run, /api/conversations, /api/health)
         ▼
-Python FastAPI Backend (Uvicorn)     (http://127.0.0.1:8000)
-   ├── .env (python-dotenv) ──► Securely loads OPENAI_API_KEY, OPENAI_MODEL, OPENAI_BASE_URL
-   ├── SQLite (intellichat.db) ► Stores conversations &amp; messages (FOREIGN KEY CASCADE)
-   └── Official OpenAI Python SDK ──► Live LLM Inference + Token/Latency Telemetry</div>
+Python FastAPI Backend + Uvicorn              (http://127.0.0.1:8000)
+   ├── .env (python-dotenv) ────────► Securely loads OPENAI_API_KEY, OPENAI_MODEL, OPENAI_BASE_URL
+   ├── SQLite (intellichat.db) ─────► Stores conversations &amp; messages (FOREIGN KEY ON DELETE CASCADE)
+   └── Official OpenAI Python SDK ──► Live LLM Inference + Token Usage &amp; Latency Telemetry</div>
 
-    <h2 class="sec">5. Tools and Technologies Used</h2>
+    <h3 class="sub">4.2 Database Schema (SQLite)</h3>
+    <ul>
+      <li><strong><code>conversations</code> table:</strong> <code>id</code> (UUID PK), <code>title</code>, <code>mode</code> (<code>general</code> / <code>education</code>), <code>language</code>, <code>created_at</code>, <code>updated_at</code>.</li>
+      <li><strong><code>messages</code> table:</strong> <code>id</code> (UUID PK), <code>conversation_id</code> (FK referencing <code>conversations.id</code> with <code>ON DELETE CASCADE</code>), <code>role</code> (<code>user</code> / <code>assistant</code>), <code>content</code>, <code>created_at</code>.</li>
+    </ul>
+
+    <!-- ==================== CHAPTER 5 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 5</div>
+      <div class="chapter-title">Tools and Technologies</div>
+    </div>
+
+    <h3 class="sub">5.1 Technology Stack</h3>
     <table>
-      <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
-      <tr><td>Frontend</td><td>React 18, Vite 6, Tailwind CSS v4, Lucide Icons</td><td>Responsive dark &amp; eye-friendly light UI, interactive components</td></tr>
-      <tr><td>Markdown &amp; Voice</td><td><code>react-markdown</code>, <code>react-syntax-highlighter</code>, Web Speech API</td><td>Formatted responses, syntax highlighting, speech-to-text &amp; Read Aloud</td></tr>
-      <tr><td>Backend</td><td>Python 3.14, FastAPI, Uvicorn, Pydantic v2</td><td>REST API endpoints, request validation, CORS, Swagger docs</td></tr>
-      <tr><td>AI &amp; Config</td><td>Official <code>openai</code> Python SDK, <code>python-dotenv</code></td><td>Real LLM completions, token/latency telemetry, secure key loading</td></tr>
-      <tr><td>Database</td><td>SQLite (<code>sqlite3</code>)</td><td>Persistent storage of conversations and messages</td></tr>
+      <tr><th>Layer</th><th>Technology / Library</th><th>Purpose</th></tr>
+      <tr><td>Frontend</td><td>React 18, Vite 6, Tailwind CSS v4, Lucide Icons</td><td>Modular SPA, Dark Mode &amp; eye-friendly matte Light Mode, responsive layout</td></tr>
+      <tr><td>Markdown &amp; Code</td><td><code>react-markdown</code>, <code>remark-gfm</code>, <code>react-syntax-highlighter</code></td><td>Formatted tables, lists, and syntax-highlighted code blocks with Copy button</td></tr>
+      <tr><td>Voice APIs</td><td>Web Speech API (<code>SpeechRecognition</code>, <code>speechSynthesis</code>)</td><td>Microphone speech-to-text input and Read Aloud audio playback</td></tr>
+      <tr><td>Backend API</td><td>Python 3.14, FastAPI, Uvicorn, Pydantic v2</td><td>REST endpoints, schema validation, CORS middleware, Swagger docs (<code>/docs</code>)</td></tr>
+      <tr><td>AI Integration</td><td>Official <code>openai</code> Python SDK</td><td>Chat Completions API with configurable model, base URL, temperature &amp; telemetry</td></tr>
+      <tr><td>Security</td><td><code>python-dotenv</code>, <code>.gitignore</code></td><td>Loads <code>.env</code> on backend; secrets excluded from Git &amp; browser</td></tr>
+      <tr><td>Database</td><td>SQLite (<code>sqlite3</code>)</td><td>Zero-config relational persistence with foreign-key cascade delete</td></tr>
     </table>
 
+    <!-- ==================== CHAPTER 6 ==================== -->
     <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 6</div>
+      <div class="chapter-title">Implementation Details</div>
+    </div>
 
-    <h2 class="sec">6. Implementation Details</h2>
-    <h3>6.1 Secure Backend Configuration &amp; Error Handling</h3>
+    <h3 class="sub">6.1 Secure Backend &amp; Error Handling</h3>
     <p>
-      <code>backend/app/config/settings.py</code> loads <code>.env</code> from the project root via <code>python-dotenv</code> and validates that <code>OPENAI_API_KEY</code> is not a placeholder. The key is never exposed to React. Specific exceptions (<code>AuthenticationError</code>, <code>RateLimitError</code>, <code>APIConnectionError</code>, <code>APITimeoutError</code>) are mapped to clear status codes and messages.
+      <code>backend/app/config/settings.py</code> resolves the project root and loads <code>.env</code> via <code>python-dotenv</code>. Placeholder keys are rejected, and secrets are never sent to React. <code>backend/app/services/openai_service.py</code> configures a 45-second timeout and maps <code>AuthenticationError</code> (401), <code>RateLimitError</code> (429), <code>APIConnectionError</code> (503), and <code>APITimeoutError</code> (504) into clear messages.
     </p>
 
-    <h3>6.2 Multilingual &amp; Education Assistant System Prompts</h3>
+    <h3 class="sub">6.2 Multilingual Prompt Engineering &amp; Education Levels</h3>
     <p>
-      <code>_build_system_prompt(mode, language, learning_level)</code> dynamically constructs the system instruction sent to the LLM. When Kannada or Hindi is selected, the model responds in native script (<code>ಕನ್ನಡ</code> / <code>हिन्दी</code>) even if the user asks in English. In Education Assistant mode, explanations adapt to Beginner, Intermediate, or Advanced levels.
+      <code>_build_system_prompt(mode, language, learning_level)</code> dynamically enforces native-script responses (such as Kannada <code>ಕನ್ನಡ</code> and Hindi <code>हिन्दी</code>) even when the user writes in English. In Education Assistant mode, explanations adapt to <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong> levels.
     </p>
 
-    <h3>6.3 AI Learning Tools &amp; Database Persistence</h3>
-    <p>
-      <code>POST /api/tools/run</code> powers Explain Code, Interactive Quiz (JSON MCQs with score calculation), Summarize Text, Translate Text, and Study Notes. SQLite stores <code>conversations</code> and <code>messages</code> with <code>ON DELETE CASCADE</code>, supporting per-conversation clearing and <code>.md</code>/<code>.txt</code> transcript downloads.
-    </p>
-
-    <h2 class="sec">7. Results and Screenshots</h2>
+    <h3 class="sub">6.3 AI Learning Tools &amp; REST Endpoints</h3>
     <table>
-      <tr><th>Test Case</th><th>Verification</th><th>Observed Result</th></tr>
+      <tr><th>Endpoint</th><th>Function</th></tr>
+      <tr><td><code>GET /api/health</code> &amp; <code>/api/health/verify-openai</code></td><td>Returns backend/SQLite health and performs a live LLM connection test</td></tr>
+      <tr><td><code>POST /api/chat</code> &amp; <code>POST /api/chat/regenerate</code></td><td>Persists user message, sends 20-message context to LLM, returns reply + token/latency meta</td></tr>
+      <tr><td><code>POST /api/tools/run</code></td><td>Runs Explain Code, Interactive Quiz (JSON MCQs), Summarize, Translate, and Study Notes</td></tr>
+      <tr><td><code>GET / POST / DELETE /api/conversations/*</code></td><td>Lists, fetches, clears (isolated to one chat), deletes, and exports (<code>.md</code> / <code>.txt</code>)</td></tr>
+    </table>
+
+    <!-- ==================== CHAPTER 7 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 7</div>
+      <div class="chapter-title">Results and Screenshots</div>
+    </div>
+
+    <h3 class="sub">7.1 Live Verification Results</h3>
+    <table>
+      <tr><th>Test Case</th><th>Verification Method</th><th>Observed Result</th></tr>
       <tr><td>Frontend Production Build</td><td><code>npm --prefix frontend run build</code></td><td>Passed (<code>vite v6.4.6</code>)</td></tr>
       <tr><td>Backend Health &amp; Verify AI</td><td><code>GET /api/health</code> &amp; <code>/api/health/verify-openai</code></td><td>Passed (<code>ok: true</code>, Connected)</td></tr>
-      <tr><td>English &amp; Follow-up Context</td><td><code>POST /api/chat</code></td><td>Passed (Context preserved + token/latency telemetry)</td></tr>
+      <tr><td>English &amp; Follow-Up Context</td><td><code>POST /api/chat</code></td><td>Passed (Context preserved + token/latency telemetry)</td></tr>
       <tr><td>Kannada &amp; Hindi Responses</td><td><code>POST /api/chat</code> with English prompts</td><td>Passed (Native Kannada &amp; Hindi scripts returned)</td></tr>
-      <tr><td>Explain Code &amp; Quiz Tools</td><td><code>POST /api/tools/run</code></td><td>Passed (5-part code breakdown &amp; 3 JSON MCQs)</td></tr>
-      <tr><td>Clear Isolation &amp; Export</td><td><code>POST .../clear</code> &amp; <code>GET .../export</code></td><td>Passed (Single chat cleared; <code>.md</code>/<code>.txt</code> downloaded)</td></tr>
+      <tr><td>Explain Code &amp; Quiz Tools</td><td><code>POST /api/tools/run</code></td><td>Passed (5-part code breakdown &amp; interactive MCQs)</td></tr>
+      <tr><td>Clear Isolation &amp; Export</td><td><code>POST .../clear</code> &amp; <code>GET .../export</code></td><td>Passed (Single chat cleared; <code>.md</code> / <code>.txt</code> downloaded)</td></tr>
     </table>
 
-    <h3>Application Screenshots (Live Running Application)</h3>
-    <div style="margin: 14px 0; text-align: center;">
-      <img src="screenshots/01_welcome_desktop.png" alt="IntelliChat AI Desktop Welcome Screen" style="width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 1:</strong> IntelliChat AI Desktop Welcome Screen showing Live <em>Backend &amp; AI Connected</em> Status, Chat History, AI Learning Tools, and Suggestion Cards.</div>
-    </div>
-    <div style="margin: 18px 0; text-align: center;">
-      <img src="screenshots/02_education_code_chat.png" alt="Education Assistant Response" style="width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 2:</strong> Education Assistant (Beginner Level) Response with Formatted Tables, Code Examples, Voice/Translate Controls, and Live Token/Latency Telemetry.</div>
-    </div>
-    <div style="margin: 18px 0; text-align: center;">
-      <img src="screenshots/03_multilingual_kannada.png" alt="Multilingual Kannada Response" style="width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 3:</strong> Multilingual Support — Complete AI Explanation Generated in Native Kannada Script (<code>ಕನ್ನಡ</code>) from an English Prompt.</div>
-    </div>
-    <div style="margin: 18px 0; text-align: center;">
-      <img src="screenshots/04_ai_learning_tools_quiz.png" alt="AI Learning Tools Interactive Quiz" style="width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 4:</strong> AI Learning Tools Modal — Interactive Machine Learning MCQ Quiz with Explanations and Automatic Score Evaluation.</div>
-    </div>
-    <div style="margin: 18px 0; text-align: center;">
-      <img src="screenshots/05_settings_connected.png" alt="Settings and OpenAI Connection Status" style="width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 5:</strong> Settings &amp; Preferences Modal confirming Live Backend and OpenAI SDK Connection Status.</div>
-    </div>
-    <div style="margin: 18px 0; text-align: center;">
-      <img src="screenshots/mobile_view.png" alt="IntelliChat AI Responsive Mobile View" style="max-width: 280px; width: 100%; border-radius: 8px; border: 1px solid #cbd5e1;" />
-      <div style="font-size: 12px; color: #475569; margin-top: 6px;"><strong>Figure 6:</strong> IntelliChat AI Responsive Mobile Layout (390&times;844 viewport).</div>
+    <h3 class="sub">7.2 Application Screenshots</h3>
+    <div class="fig-wrap">
+      <img src="screenshots/01_welcome_desktop.png" alt="IntelliChat AI Desktop Welcome Screen" />
+      <div class="fig-cap">Figure 7.1: Desktop Welcome Screen showing Live Backend &amp; AI Connected Status, Chat History, AI Learning Tools, and Suggestion Cards.</div>
     </div>
 
-    <h2 class="sec">8. Conclusion</h2>
+    <div class="page-break"></div>
+    <div class="fig-wrap">
+      <img src="screenshots/02_education_code_chat.png" alt="Education Assistant Response" />
+      <div class="fig-cap">Figure 7.2: Education Assistant (Beginner Level) Response with Formatted Tables, Code Examples, Voice/Translate Controls, and Live Token/Latency Telemetry.</div>
+    </div>
+    <div class="fig-wrap">
+      <img src="screenshots/03_multilingual_kannada.png" alt="Multilingual Kannada Response" />
+      <div class="fig-cap">Figure 7.3: Multilingual Support — Complete AI Explanation Generated in Native Kannada Script (ಕನ್ನಡ) from an English Prompt.</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="fig-wrap">
+      <img src="screenshots/04_ai_learning_tools_quiz.png" alt="AI Learning Tools Interactive Quiz" />
+      <div class="fig-cap">Figure 7.4: AI Learning Tools Modal — Interactive Machine Learning MCQ Quiz with Explanations and Automatic Score Evaluation.</div>
+    </div>
+    <div class="fig-wrap">
+      <img src="screenshots/05_settings_connected.png" alt="Settings and OpenAI Connection Status" />
+      <div class="fig-cap">Figure 7.5: Settings &amp; Preferences Modal confirming Live Backend and OpenAI SDK Connection Status.</div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="fig-wrap">
+      <img src="screenshots/mobile_view.png" alt="IntelliChat AI Responsive Mobile View" style="max-width: 280px;" />
+      <div class="fig-cap">Figure 7.6: IntelliChat AI Responsive Mobile Layout (390&times;844 viewport).</div>
+    </div>
+
+    <!-- ==================== CHAPTER 8 ==================== -->
+    <div class="page-break"></div>
+    <div class="chapter-header">
+      <div class="running-title">IntelliChat AI – Intelligent Multilingual Educational Chatbot Using OpenAI API</div>
+      <div class="chapter-num">Chapter 8</div>
+      <div class="chapter-title">Conclusion</div>
+    </div>
+
+    <h3 class="sub">8.1 Conclusion</h3>
     <p>
-      <strong>IntelliChat AI</strong> successfully fulfills all requirements of <strong>BCS515B Assignment 1</strong>. It demonstrates secure OpenAI SDK integration, multi-turn SQLite persistence, Education Assistant tutoring across three levels, 5 interactive AI Learning Tools, Kannada/Hindi multilingualism, two-way voice interaction, and transcript export—making it a complete, production-grade academic project.
+      <strong>IntelliChat AI</strong> successfully fulfills all requirements of the <strong>Artificial Intelligence (BCS515B) Assignment 1</strong>. It demonstrates secure backend integration of the official OpenAI Python SDK, persistent SQLite conversation management, context-aware multi-turn dialogue, Education Assistant tutoring across three learning levels, 5 interactive AI Learning Tools, Kannada and Hindi multilingualism, two-way voice interaction, and Markdown/Text transcript export.
     </p>
+
+    <h3 class="sub">8.2 Future Scope</h3>
+    <ul>
+      <li><strong>Streaming Responses (SSE):</strong> Stream AI tokens word-by-word using Server-Sent Events for lower perceived latency.</li>
+      <li><strong>Document Q&amp;A (RAG):</strong> Allow students to upload PDF lecture notes and query them using vector embeddings.</li>
+      <li><strong>User Authentication:</strong> Add multi-user accounts for personalized cloud-synced study workspaces.</li>
+    </ul>
   </div>
 </body>
 </html>
