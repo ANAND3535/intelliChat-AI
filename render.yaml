@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: intellichat-ai
+    runtime: python
+    plan: free
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && pip install -r backend/requirements.txt
+    startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: openai/gpt-oss-20b
+      - key: OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: DATABASE_PATH
+        value: intellichat.db
